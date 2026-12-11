@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Consulta de Folios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="badge">PORTAL DE ATENCIÓN</span>
+      <span class="topbar-title">CONSULTA DE FOLIOS</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <div class="avatar-container">
+        <svg class="avatar-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="#F3EBE1" stroke="#D9A05B" stroke-width="2"/>
+          <circle cx="50" cy="42" r="16" fill="#4B5563"/>
+          <path d="M24 78C24 64 32 58 50 58C68 58 76 64 76 78V83H24V78Z" fill="#7C1D30"/>
+          <path d="M72 40C72 40 75 42 75 45C75 48 72 50 72 50" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50" cy="40" r="14" fill="#F5C098"/>
+          <path d="M42 38C42 38 46 32 50 32C54 32 58 38 58 38" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="45" cy="41" r="1.5" fill="#1F2937"/>
+          <circle cx="55" cy="41" r="1.5" fill="#1F2937"/>
+          <path d="M46 47C48 49 52 49 54 47" stroke="#7C1D30" stroke-width="2" stroke-linecap="round"/>
+          <path d="M64 45C64 45 66 45 68 49C69 51 67 53 65 53" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="68" cy="50" r="2" fill="#E05638"/>
+        </svg>
+      </div>
+
+      <h1>Sistema de Consulta y Validación</h1>
+      <p class="subtitle">Dirección de Atención y Seguimiento</p>
+      <p class="welcome">Bienvenido(a) al Portal de Consultas</p>
+    </section>
+
+    <section class="card" aria-label="Búsqueda por folio">
+      <h2>Búsqueda de Folio</h2>
+      <label for="folioInput" class="field-label">Folio de asignación</label>
+      <p class="helper-text">
+        Para realizar la consulta, ingresa el folio correspondiente y presiona buscar.
+      </p>
+
+      <div class="search-box">
+        <input
+          id="folioInput"
+          type="text"
+          placeholder="Ingresa tu folio"
+          autocomplete="off"
+        />
+        <button id="buscarBtn" type="button" aria-label="Buscar">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Buscar
+        </button>
+      </div>
+
+      <div id="resultado" class="result" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-brand">PORTAL DE SERVICIOS</p>
+      <p class="footer-meta">Consulta segura y cifrada | Versión 1.2</p>
+    </footer>
+  </main>
+
+  <div id="modalDetalle" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <span class="modal-badge">CONSULTA EXITOSA</span>
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 id="modalTitulo">Detalles del Folio</h2>
+
+      <dl id="modalDatos" class="modal-list"></dl>
+
+      <div class="modal-note">
+        <span class="note-tag">INFORMACIÓN</span>
+        Comprobante de consulta oficial de folio para uso informativo del usuario.
+      </div>
+
+      <button id="cerrarModalBtn" type="button" class="modal-close">Cerrar Consulta</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
